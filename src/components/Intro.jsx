@@ -15,18 +15,6 @@ const EXIT_FOR = 1.15;
 const PAD = 48; // room around the logo for the liquid, in px
 const DROPS = 14;
 
-// shown on the first visit; add ?intro to the address to watch it again
-const alreadySeen = () => {
-  try {
-    return Boolean(localStorage.getItem("intro-seen")) && !new URLSearchParams(window.location.search).has("intro");
-  } catch {
-    return false;
-  }
-};
-const markSeen = () => {
-  try { localStorage.setItem("intro-seen", "1"); } catch { /* private window */ }
-};
-
 const vertexShader = `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
@@ -245,7 +233,7 @@ function moveDrops(drops, targets, progress) {
 }
 
 export default function Intro({ background = "#0a0a0a" }) {
-  const [show, setShow] = useState(() => !alreadySeen());
+  const [show, setShow] = useState(true);
   const [noGl, setNoGl] = useState(false);
   const reduced = useReducedMotionConfig();
   const plain = reduced || noGl; // no shader: just the name, fading
@@ -269,10 +257,7 @@ export default function Intro({ background = "#0a0a0a" }) {
 
   useEffect(() => {
     if (!show) return;
-    const finish = () => {
-      markSeen();
-      setShow(false);
-    };
+    const finish = () => setShow(false);
     if (plain) {
       skip.current = finish;
       const timer = setTimeout(finish, 1600);
