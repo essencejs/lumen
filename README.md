@@ -6,7 +6,7 @@
 
 **A modular project planner that fits the way you work.**
 
-[![Latest release](https://img.shields.io/github/v/release/YOURNAME/YOURREPO?style=for-the-badge&color=8b5cf6)](https://github.com/YOURNAME/YOURREPO/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/essenecjs/lumen?style=for-the-badge&color=8b5cf6)](https://github.com/essenecjs/lumen/releases/latest)
 ![Built with Tauri](https://img.shields.io/badge/Tauri-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 
